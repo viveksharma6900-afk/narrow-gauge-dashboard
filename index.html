@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NARROW GAUGE STATUS AS ON 29.01.2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Include html2canvas library for JPG export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-bottom: 5px solid #3498db;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .header h1:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .header-title-input {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid #3498db;
+            border-radius: 4px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 4px 8px;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .header-title-input:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .date-info {
+            font-size: 16px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .date-editable {
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .date-editable:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .date-input {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid #3498db;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            padding: 4px 8px;
+            width: 150px;
+        }
+        
+        .date-input:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .edit-mode-indicator {
+            background-color: #f39c12;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 20px;
+        }
+        
+        .controls {
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .search-box {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 250px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+        
+        .filter-btn:hover {
+            background-color: #d0d7e0;
+        }
+        
+        .filter-btn.active:hover {
+            background-color: #2980b9;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .export-jpg-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .export-jpg-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .add-btn {
+            background-color: #e67e22;
+            color: white;
+        }
+        
+        .add-btn:hover {
+            background-color: #d35400;
+        }
+        
+        .edit-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .save-btn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .save-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .cancel-btn {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            padding: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+        
+        th {
+            background-color: #f1f5f9;
+            padding: 16px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #dee2e6;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+            position: relative;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .editing {
+            background-color: #fffde7;
+        }
+        
+        .status-cell {
+            position: relative;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        .status-completed {
+            background-color: #2ecc71;
+        }
+        
+        .status-in-progress {
+            background-color: #f39c12;
+        }
+        
+        .status-not-ready {
+            background-color: #e74c3c;
+        }
+        
+        .status-not-started {
+            background-color: #95a5a6;
+        }
+        
+        .details {
+            font-size: 14px;
+            color: #444;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+        
+        .summary {
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #7f8c8d;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Edit mode styles */
+        .editable {
+            cursor: pointer;
+            padding: 2px 5px;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+        }
+        
+        .editable:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .editing-input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #3498db;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .status-select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #3498db;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        .cell-actions {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        tr:hover .cell-actions {
+            opacity: 1;
+        }
+        
+        .cell-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .cell-btn:hover {
+            background-color: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+        
+        .delete-btn:hover {
+            background-color: #e74c3c;
+            border-color: #c0392b;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .notification-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .notification-info {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .notification-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .header-title-input {
+                font-size: 20px;
+                max-width: 100%;
+            }
+            
+            .edit-mode-indicator {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .action-buttons {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+            
+            .summary {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="dashboardContainer">
+        <div class="header">
+            <div class="header-content">
+                <div id="headerTitleDisplay">
+                    <h1 id="titleDisplay">
+                        <i class="fas fa-train"></i> 
+                        <span id="titleText">NARROW GAUGE STATUS</span>
+                    </h1>
+                </div>
+                <div id="headerTitleInput" style="display: none;">
+                    <input type="text" id="titleInput" class="header-title-input" 
+                           placeholder="Enter dashboard title" maxlength="50">
+                </div>
+                <div class="date-info">
+                    <span>As on </span>
+                    <span id="dateDisplay" class="date-editable">29.01.2026</span>
+                    <input type="text" id="dateInput" class="date-input" style="display: none;" 
+                           placeholder="DD.MM.YYYY" maxlength="10">
+                </div>
+            </div>
+            <div id="editModeIndicator" class="edit-mode-indicator" style="display: none;">
+                <i class="fas fa-edit"></i> Edit Mode Active
+            </div>
+        </div>
+        
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search assemblies or status...">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="in-progress">In Progress</button>
+                <button class="filter-btn" data-filter="not-ready">Not Ready</button>
+                <button class="filter-btn" data-filter="not-started">Not Started</button>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn add-btn" id="addBtn">
+                    <i class="fas fa-plus"></i> Add Row
+                </button>
+                <button class="action-btn edit-btn" id="editBtn">
+                    <i class="fas fa-edit"></i> Edit Mode
+                </button>
+                <button class="action-btn export-jpg-btn" id="exportJpgBtn">
+                    <i class="fas fa-camera"></i> Export as JPG
+                </button>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table id="statusTable">
+                <thead>
+                    <tr>
+                        <th width="25%">ASSEMBLY/JOB</th>
+                        <th width="20%">STATUS</th>
+                        <th width="55%">WORK PROGRESS DETAILS</th>
+                        <th width="5%">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="summary">
+            <div class="summary-item">
+                <span><strong>Total Assemblies:</strong> <span id="totalCount">5</span></span>
+                <span><strong>Completed:</strong> <span id="completedCount">1</span></span>
+                <span><strong>In Progress:</strong> <span id="inProgressCount">2</span></span>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="status-indicator status-completed"></div>
+                    <span>Completed</span>
+                </div>
+                <div class="legend-item">
+                    <div class="status-indicator status-in-progress"></div>
+                    <span>In Progress</span>
+                </div>
+                <div class="legend-item">
+                    <div class="status-indicator status-not-ready"></div>
+                    <span>Not Ready</span>
+                </div>
+                <div class="legend-item">
+                    <div class="status-indicator status-not-started"></div>
+                    <span>Not Started</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons" id="editActions" style="display: none;">
+                <button class="action-btn save-btn" id="saveAllBtn">
+                    <i class="fas fa-save"></i> Save All Changes
+                </button>
+                <button class="action-btn cancel-btn" id="cancelEditBtn">
+                    <i class="fas fa-times"></i> Cancel Edit
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><span id="footerTitle">Narrow Gauge Assembly Status Dashboard</span> | Last Updated: <span id="currentDate">29.01.2026</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Status mapping
+        const statusMap = {
+            "completed": { class: "completed", label: "Completed" },
+            "in-progress": { class: "in-progress", label: "In Progress" },
+            "not-ready": { class: "not-ready", label: "Not Ready" },
+            "not-started": { class: "not-started", label: "Not Started" }
+        };
+        
+        // Initialize data from localStorage or default
+        let statusData = JSON.parse(localStorage.getItem('narrowGaugeStatus')) || [
+            {
+                id: 1,
+                assembly: "SIDE WALL",
+                status: "in-progress",
+                details: "Side wall stage 1 completed, stage 2 work in progress"
+            },
+            {
+                id: 2,
+                assembly: "UNDERFRAME",
+                status: "not-ready",
+                details: "Underframe middle part jig completed, Front part jig not ready, Body bolster jig not ready"
+            },
+            {
+                id: 3,
+                assembly: "ROOF",
+                status: "in-progress",
+                details: "Roof jig under progress"
+            },
+            {
+                id: 4,
+                assembly: "END WALL",
+                status: "not-ready",
+                details: "Jig ready, work not started"
+            },
+            {
+                id: 5,
+                assembly: "DOOR CUT OUT",
+                status: "not-started",
+                details: "Work not started"
+            }
+        ];
+        
+        // State variables
+        let isEditMode = false;
+        let editModeData = null;
+        let nextId = Math.max(...statusData.map(item => item.id)) + 1;
+        let currentDate = localStorage.getItem('narrowGaugeDate') || "29.01.2026";
+        let currentTitle = localStorage.getItem('narrowGaugeTitle') || "NARROW GAUGE STATUS";
+        let isDateEditing = false;
+        let isTitleEditing = false;
+        
+        // Date formatting and validation
+        function formatDate(dateString) {
+            // Ensure date is in DD.MM.YYYY format
+            const parts = dateString.split('.');
+            if (parts.length === 3) {
+                // Ensure two digits for day and month
+                const day = parts[0].padStart(2, '0');
+                const month = parts[1].padStart(2, '0');
+                const year = parts[2];
+                return `${day}.${month}.${year}`;
+            }
+            return dateString;
+        }
+        
+        function isValidDate(dateString) {
+            // Simple validation for DD.MM.YYYY format
+            const regex = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
+            if (!regex.test(dateString)) return false;
+            
+            const parts = dateString.split('.');
+            const day = parseInt(parts[0], 10);
+            const month = parseInt(parts[1], 10);
+            const year = parseInt(parts[2], 10);
+            
+            // Check if date is valid
+            if (year < 2000 || year > 2100) return false;
+            if (month < 1 || month > 12) return false;
+            
+            // Check days in month
+            const daysInMonth = new Date(year, month, 0).getDate();
+            if (day < 1 || day > daysInMonth) return false;
+            
+            return true;
+        }
+        
+        // Initialize the table
+        function renderTable(data) {
+            const tableBody = document.getElementById("tableBody");
+            tableBody.innerHTML = "";
+            
+            data.forEach(item => {
+                const statusInfo = statusMap[item.status];
+                const row = document.createElement("tr");
+                row.dataset.id = item.id;
+                
+                if (isEditMode && editModeData && editModeData[item.id] && editModeData[item.id].editing) {
+                    row.classList.add("editing");
+                }
+                
+                row.innerHTML = `
+                    <td>
+                        ${isEditMode ? 
+                            `<input type="text" class="editing-input" value="${item.assembly}" data-field="assembly" data-id="${item.id}">` : 
+                            `<strong class="editable" data-field="assembly" data-id="${item.id}">${item.assembly}</strong>`
+                        }
+                        <div class="cell-actions">
+                            ${isEditMode ? '' : `
+                                <button class="cell-btn edit-row-btn" data-id="${item.id}"><i class="fas fa-edit"></i></button>
+                                <button class="cell-btn delete-btn delete-row-btn" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+                            `}
+                        </div>
+                    </td>
+                    <td>
+                        ${isEditMode ? 
+                            `<select class="status-select" data-field="status" data-id="${item.id}">
+                                <option value="completed" ${item.status === 'completed' ? 'selected' : ''}>Completed</option>
+                                <option value="in-progress" ${item.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="not-ready" ${item.status === 'not-ready' ? 'selected' : ''}>Not Ready</option>
+                                <option value="not-started" ${item.status === 'not-started' ? 'selected' : ''}>Not Started</option>
+                            </select>` : 
+                            `<div class="editable" data-field="status" data-id="${item.id}">
+                                <span class="status-indicator status-${statusInfo.class}"></span>
+                                <span>${statusInfo.label}</span>
+                            </div>`
+                        }
+                    </td>
+                    <td>
+                        ${isEditMode ? 
+                            `<textarea class="editing-input" rows="3" data-field="details" data-id="${item.id}" style="width: 100%; resize: vertical;">${item.details}</textarea>` : 
+                            `<div class="editable details" data-field="details" data-id="${item.id}">${item.details}</div>`
+                        }
+                    </td>
+                    <td>
+                        ${isEditMode && editModeData && editModeData[item.id] && editModeData[item.id].editing ? 
+                            `<button class="cell-btn save-cell-btn" data-id="${item.id}"><i class="fas fa-check"></i></button>
+                             <button class="cell-btn cancel-cell-btn" data-id="${item.id}"><i class="fas fa-times"></i></button>` : 
+                            ''
+                        }
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            updateSummary(data);
+            
+            // Add event listeners for editable cells
+            if (!isEditMode) {
+                addEditableListeners();
+            } else {
+                addEditModeListeners();
+            }
+        }
+        
+        // Update summary counts
+        function updateSummary(data) {
+            const totalCount = document.getElementById("totalCount");
+            const completedCount = document.getElementById("completedCount");
+            const inProgressCount = document.getElementById("inProgressCount");
+            
+            totalCount.textContent = data.length;
+            
+            const completedItems = data.filter(item => item.status === "completed").length;
+            const inProgressItems = data.filter(item => item.status === "in-progress").length;
+            
+            completedCount.textContent = completedItems;
+            inProgressCount.textContent = inProgressItems;
+        }
+        
+        // Filter data based on status
+        function filterData(status) {
+            if (status === "all") return statusData;
+            return statusData.filter(item => item.status === status);
+        }
+        
+        // Search data
+        function searchData(query) {
+            const lowerQuery = query.toLowerCase();
+            return statusData.filter(item => 
+                item.assembly.toLowerCase().includes(lowerQuery) || 
+                item.details.toLowerCase().includes(lowerQuery) ||
+                statusMap[item.status].label.toLowerCase().includes(lowerQuery)
+            );
+        }
+        
+        // Add editable cell listeners
+        function addEditableListeners() {
+            // Make cells editable on click
+            document.querySelectorAll('.editable').forEach(cell => {
+                cell.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    const field = this.dataset.field;
+                    
+                    // Enter edit mode for this cell
+                    startEditCell(id, field);
+                });
+            });
+            
+            // Add row edit button listeners
+            document.querySelectorAll('.edit-row-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = parseInt(this.dataset.id);
+                    
+                    // Enter edit mode for entire row
+                    startEditRow(id);
+                });
+            });
+            
+            // Add row delete button listeners
+            document.querySelectorAll('.delete-row-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = parseInt(this.dataset.id);
+                    
+                    if (confirm('Are you sure you want to delete this row?')) {
+                        deleteRow(id);
+                    }
+                });
+            });
+        }
+        
+        // Add edit mode listeners
+        function addEditModeListeners() {
+            // Add input change listeners
+            document.querySelectorAll('.editing-input, .status-select').forEach(input => {
+                input.addEventListener('change', function() {
+                    const id = parseInt(this.dataset.id);
+                    const field = this.dataset.field;
+                    const value = this.value;
+                    
+                    updateEditData(id, field, value);
+                });
+                
+                input.addEventListener('input', function() {
+                    const id = parseInt(this.dataset.id);
+                    const field = this.dataset.field;
+                    const value = this.value;
+                    
+                    updateEditData(id, field, value);
+                });
+            });
+            
+            // Add save cell button listeners
+            document.querySelectorAll('.save-cell-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    saveCellEdit(id);
+                });
+            });
+            
+            // Add cancel cell button listeners
+            document.querySelectorAll('.cancel-cell-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    cancelCellEdit(id);
+                });
+            });
+        }
+        
+        // Start editing a specific cell
+        function startEditCell(id, field) {
+            if (isEditMode) return;
+            
+            // Initialize edit mode data
+            editModeData = {};
+            editModeData[id] = {
+                editing: true,
+                original: { ...statusData.find(item => item.id === id) },
+                changes: {}
+            };
+            
+            // Enter edit mode
+            toggleEditMode(true);
+            
+            // Focus on the field being edited
+            setTimeout(() => {
+                const input = document.querySelector(`[data-id="${id}"][data-field="${field}"]`);
+                if (input) input.focus();
+            }, 100);
+        }
+        
+        // Start editing an entire row
+        function startEditRow(id) {
+            if (isEditMode) return;
+            
+            // Initialize edit mode data
+            editModeData = {};
+            editModeData[id] = {
+                editing: true,
+                original: { ...statusData.find(item => item.id === id) },
+                changes: {}
+            };
+            
+            // Enter edit mode
+            toggleEditMode(true);
+        }
+        
+        // Update edit data
+        function updateEditData(id, field, value) {
+            if (editModeData && editModeData[id]) {
+                editModeData[id].changes[field] = value;
+            }
+        }
+        
+        // Save cell edit
+        function saveCellEdit(id) {
+            if (!editModeData || !editModeData[id]) return;
+            
+            const itemIndex = statusData.findIndex(item => item.id === id);
+            if (itemIndex === -1) return;
+            
+            // Apply changes
+            const changes = editModeData[id].changes;
+            Object.keys(changes).forEach(field => {
+                statusData[itemIndex][field] = changes[field];
+            });
+            
+            // Save to localStorage
+            saveToLocalStorage();
+            
+            // Exit edit mode for this cell
+            editModeData[id].editing = false;
+            
+            // Re-render table
+            const currentFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            const filteredData = filterData(currentFilter);
+            renderTable(filteredData);
+            
+            showNotification('Changes saved successfully!', 'success');
+        }
+        
+        // Cancel cell edit
+        function cancelCellEdit(id) {
+            if (!editModeData || !editModeData[id]) return;
+            
+            // Exit edit mode for this cell
+            editModeData[id].editing = false;
+            
+            // Check if any cells are still being edited
+            const stillEditing = Object.values(editModeData).some(item => item.editing);
+            
+            if (!stillEditing) {
+                toggleEditMode(false);
+            } else {
+                // Re-render table
+                const currentFilter = document.querySelector('.filter-btn.active').dataset.filter;
+                const filteredData = filterData(currentFilter);
+                renderTable(filteredData);
+            }
+        }
+        
+        // Toggle edit mode
+        function toggleEditMode(enable) {
+            isEditMode = enable;
+            
+            const editModeIndicator = document.getElementById('editModeIndicator');
+            const editActions = document.getElementById('editActions');
+            const editBtn = document.getElementById('editBtn');
+            
+            if (enable) {
+                editModeIndicator.style.display = 'flex';
+                editActions.style.display = 'flex';
+                editBtn.innerHTML = '<i class="fas fa-times"></i> Exit Edit Mode';
+                editBtn.classList.remove('edit-btn');
+                editBtn.classList.add('cancel-btn');
+                
+                // Initialize edit mode data if not already
+                if (!editModeData) {
+                    editModeData = {};
+                }
+            } else {
+                editModeIndicator.style.display = 'none';
+                editActions.style.display = 'none';
+                editBtn.innerHTML = '<i class="fas fa-edit"></i> Edit Mode';
+                editBtn.classList.remove('cancel-btn');
+                editBtn.classList.add('edit-btn');
+                
+                // Clear edit mode data
+                editModeData = null;
+            }
+            
+            // Re-render table with current filter
+            const currentFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            const filteredData = filterData(currentFilter);
+            renderTable(filteredData);
+        }
+        
+        // Add new row
+        function addNewRow() {
+            const newRow = {
+                id: nextId++,
+                assembly: "NEW ASSEMBLY",
+                status: "not-started",
+                details: "Enter work progress details here..."
+            };
+            
+            statusData.unshift(newRow);
+            saveToLocalStorage();
+            
+            // Start editing the new row
+            startEditRow(newRow.id);
+            
+            showNotification('New row added. Please edit the details.', 'info');
+        }
+        
+        // Delete a row
+        function deleteRow(id) {
+            statusData = statusData.filter(item => item.id !== id);
+            saveToLocalStorage();
+            
+            // Re-render table with current filter
+            const currentFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            const filteredData = filterData(currentFilter);
+            renderTable(filteredData);
+            
+            showNotification('Row deleted successfully!', 'success');
+        }
+        
+        // Save all changes
+        function saveAllChanges() {
+            if (!editModeData) return;
+            
+            let hasChanges = false;
+            
+            // Apply all changes
+            Object.keys(editModeData).forEach(idStr => {
+                const id = parseInt(idStr);
+                const itemIndex = statusData.findIndex(item => item.id === id);
+                
+                if (itemIndex !== -1 && editModeData[id].changes) {
+                    const changes = editModeData[id].changes;
+                    
+                    Object.keys(changes).forEach(field => {
+                        statusData[itemIndex][field] = changes[field];
+                        hasChanges = true;
+                    });
+                }
+            });
+            
+            if (hasChanges) {
+                saveToLocalStorage();
+                showNotification('All changes saved successfully!', 'success');
+            } else {
+                showNotification('No changes to save.', 'info');
+            }
+            
+            // Exit edit mode
+            toggleEditMode(false);
+        }
+        
+        // Cancel all edits
+        function cancelAllEdits() {
+            // Exit edit mode without saving
+            toggleEditMode(false);
+            showNotification('Edit mode cancelled.', 'info');
+        }
+        
+        // Save data to localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('narrowGaugeStatus', JSON.stringify(statusData));
+            localStorage.setItem('narrowGaugeDate', currentDate);
+            localStorage.setItem('narrowGaugeTitle', currentTitle);
+            
+            // Update the "last updated" date
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            document.getElementById('currentDate').textContent = `${day}.${month}.${year}`;
+        }
+        
+        // Export to JPG
+        function exportToJPG() {
+            const container = document.getElementById('dashboardContainer');
+            
+            // Show loading notification
+            showNotification('Generating JPG image...', 'info');
+            
+            // Temporarily hide the action buttons to avoid them appearing in the screenshot
+            const actionButtons = document.querySelectorAll('.action-buttons');
+            const originalDisplay = [];
+            actionButtons.forEach(btn => {
+                originalDisplay.push(btn.style.display);
+                btn.style.display = 'none';
+            });
+            
+            // Hide edit actions if visible
+            const editActions = document.getElementById('editActions');
+            const editActionsDisplay = editActions.style.display;
+            if (editActionsDisplay !== 'none') {
+                editActions.style.display = 'none';
+            }
+            
+            // Hide the cell action buttons
+            const cellActions = document.querySelectorAll('.cell-actions');
+            cellActions.forEach(cell => {
+                cell.style.opacity = '0';
+            });
+            
+            // Hide date input if it's visible
+            const dateInput = document.getElementById('dateInput');
+            const dateDisplay = document.getElementById('dateDisplay');
+            const wasDateEditing = isDateEditing;
+            if (isDateEditing) {
+                dateInput.style.display = 'none';
+                dateDisplay.style.display = 'inline';
+            }
+            
+            // Hide title input if it's visible
+            const titleInput = document.getElementById('titleInput');
+            const wasTitleEditing = isTitleEditing;
+            if (isTitleEditing) {
+                document.getElementById('headerTitleInput').style.display = 'none';
+                document.getElementById('headerTitleDisplay').style.display = 'block';
+            }
+            
+            // Hide any input fields in edit mode
+            const editingInputs = document.querySelectorAll('.editing-input, .status-select');
+            const originalEditingStyles = [];
+            if (isEditMode) {
+                editingInputs.forEach(input => {
+                    originalEditingStyles.push({
+                        element: input,
+                        border: input.style.border,
+                        backgroundColor: input.style.backgroundColor
+                    });
+                    input.style.border = '1px solid #ddd';
+                    input.style.backgroundColor = 'white';
+                });
+            }
+            
+            // Use html2canvas to capture the dashboard as JPG
+            html2canvas(container, {
+                scale: 2, // Higher quality
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                logging: false,
+                allowTaint: true,
+                foreignObjectRendering: false,
+                onclone: function(clonedDoc) {
+                    // Clean up cloned document for better rendering
+                    const clonedContainer = clonedDoc.getElementById('dashboardContainer');
+                    if (clonedContainer) {
+                        // Ensure all action buttons are hidden in the clone
+                        const clonedActionButtons = clonedContainer.querySelectorAll('.action-buttons');
+                        clonedActionButtons.forEach(btn => {
+                            btn.style.display = 'none';
+                        });
+                        
+                        // Hide cell actions in clone
+                        const clonedCellActions = clonedContainer.querySelectorAll('.cell-actions');
+                        clonedCellActions.forEach(cell => {
+                            cell.style.display = 'none';
+                        });
+                    }
+                }
+            }).then(canvas => {
+                // Restore the action buttons
+                actionButtons.forEach((btn, index) => {
+                    btn.style.display = originalDisplay[index];
+                });
+                
+                // Restore edit actions
+                if (editActionsDisplay !== 'none') {
+                    editActions.style.display = editActionsDisplay;
+                }
+                
+                // Restore cell actions
+                cellActions.forEach(cell => {
+                    cell.style.opacity = '';
+                });
+                
+                // Restore date editing state
+                if (wasDateEditing) {
+                    dateInput.style.display = 'inline';
+                    dateDisplay.style.display = 'none';
+                }
+                
+                // Restore title editing state
+                if (wasTitleEditing) {
+                    document.getElementById('headerTitleInput').style.display = 'block';
+                    document.getElementById('headerTitleDisplay').style.display = 'none';
+                }
+                
+                // Restore editing input styles
+                if (isEditMode) {
+                    originalEditingStyles.forEach(style => {
+                        if (style.element) {
+                            style.element.style.border = style.border;
+                            style.element.style.backgroundColor = style.backgroundColor;
+                        }
+                    });
+                }
+                
+                // Convert canvas to JPG image (lower quality for smaller file size)
+                const imgData = canvas.toDataURL('image/jpeg', 0.9);
+                
+                // Create download link
+                const link = document.createElement('a');
+                link.href = imgData;
+                link.download = `${currentTitle.toLowerCase().replace(/\s+/g, '_')}_${currentDate.replace(/\./g, '_')}.jpg`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('Dashboard exported as JPG successfully!', 'success');
+            }).catch(error => {
+                console.error('Error generating JPG:', error);
+                showNotification('Failed to generate JPG. Please try again.', 'warning');
+                
+                // Restore buttons on error
+                actionButtons.forEach((btn, index) => {
+                    btn.style.display = originalDisplay[index];
+                });
+                
+                // Restore edit actions
+                if (editActionsDisplay !== 'none') {
+                    editActions.style.display = editActionsDisplay;
+                }
+                
+                // Restore cell actions
+                cellActions.forEach(cell => {
+                    cell.style.opacity = '';
+                });
+                
+                // Restore date editing state
+                if (wasDateEditing) {
+                    dateInput.style.display = 'inline';
+                    dateDisplay.style.display = 'none';
+                }
+                
+                // Restore title editing state
+                if (wasTitleEditing) {
+                    document.getElementById('headerTitleInput').style.display = 'block';
+                    document.getElementById('headerTitleDisplay').style.display = 'none';
+                }
+                
+                // Restore editing input styles
+                if (isEditMode) {
+                    originalEditingStyles.forEach(style => {
+                        if (style.element) {
+                            style.element.style.border = style.border;
+                            style.element.style.backgroundColor = style.backgroundColor;
+                        }
+                    });
+                }
+            });
+        }
+        
+        // Title editing functions
+        function startEditingTitle() {
+            if (isTitleEditing) return;
+            
+            const titleDisplay = document.getElementById('headerTitleDisplay');
+            const titleInput = document.getElementById('headerTitleInput');
+            const titleInputField = document.getElementById('titleInput');
+            
+            // Show input, hide display
+            titleDisplay.style.display = 'none';
+            titleInput.style.display = 'block';
+            titleInputField.value = currentTitle;
+            
+            isTitleEditing = true;
+            
+            // Focus and select the title
+            setTimeout(() => {
+                titleInputField.focus();
+                titleInputField.select();
+            }, 100);
+            
+            // Add event listeners for title input
+            titleInputField.addEventListener('blur', saveTitle);
+            titleInputField.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    saveTitle();
+                } else if (e.key === 'Escape') {
+                    cancelTitleEdit();
+                }
+            });
+        }
+        
+        function saveTitle() {
+            const titleInput = document.getElementById('titleInput');
+            const newTitle = titleInput.value.trim();
+            
+            if (newTitle === currentTitle) {
+                cancelTitleEdit();
+                return;
+            }
+            
+            // Validate title (not empty)
+            if (newTitle.length === 0) {
+                showNotification('Title cannot be empty.', 'warning');
+                titleInput.focus();
+                return;
+            }
+            
+            if (newTitle.length > 50) {
+                showNotification('Title is too long (max 50 characters).', 'warning');
+                titleInput.focus();
+                return;
+            }
+            
+            currentTitle = newTitle;
+            localStorage.setItem('narrowGaugeTitle', currentTitle);
+            
+            // Update display
+            document.getElementById('titleText').textContent = currentTitle;
+            document.title = `${currentTitle} AS ON ${currentDate}`;
+            document.getElementById('footerTitle').textContent = currentTitle + " Dashboard";
+            
+            showNotification('Title updated successfully!', 'success');
+            
+            // Hide input, show display
+            document.getElementById('headerTitleInput').style.display = 'none';
+            document.getElementById('headerTitleDisplay').style.display = 'block';
+            isTitleEditing = false;
+            
+            // Remove event listeners
+            titleInput.removeEventListener('blur', saveTitle);
+        }
+        
+        function cancelTitleEdit() {
+            const titleInput = document.getElementById('titleInput');
+            
+            // Hide input, show display
+            document.getElementById('headerTitleInput').style.display = 'none';
+            document.getElementById('headerTitleDisplay').style.display = 'block';
+            isTitleEditing = false;
+            
+            // Remove event listeners
+            titleInput.removeEventListener('blur', saveTitle);
+        }
+        
+        // Date editing functions
+        function startEditingDate() {
+            if (isDateEditing) return;
+            
+            const dateDisplay = document.getElementById('dateDisplay');
+            const dateInput = document.getElementById('dateInput');
+            
+            // Show input, hide display
+            dateDisplay.style.display = 'none';
+            dateInput.style.display = 'inline';
+            dateInput.value = currentDate;
+            
+            isDateEditing = true;
+            
+            // Focus and select the date
+            setTimeout(() => {
+                dateInput.focus();
+                dateInput.select();
+            }, 100);
+            
+            // Add event listeners for date input
+            dateInput.addEventListener('blur', saveDate);
+            dateInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    saveDate();
+                } else if (e.key === 'Escape') {
+                    cancelDateEdit();
+                }
+            });
+        }
+        
+        function saveDate() {
+            const dateInput = document.getElementById('dateInput');
+            const newDate = dateInput.value.trim();
+            
+            if (newDate === currentDate) {
+                cancelDateEdit();
+                return;
+            }
+            
+            // Validate date format
+            if (isValidDate(newDate)) {
+                currentDate = formatDate(newDate);
+                localStorage.setItem('narrowGaugeDate', currentDate);
+                
+                // Update display
+                document.getElementById('dateDisplay').textContent = currentDate;
+                document.title = `${currentTitle} AS ON ${currentDate}`;
+                
+                showNotification('Date updated successfully!', 'success');
+            } else {
+                showNotification('Invalid date format. Please use DD.MM.YYYY format.', 'warning');
+            }
+            
+            // Hide input, show display
+            dateInput.style.display = 'none';
+            document.getElementById('dateDisplay').style.display = 'inline';
+            isDateEditing = false;
+            
+            // Remove event listeners
+            dateInput.removeEventListener('blur', saveDate);
+        }
+        
+        function cancelDateEdit() {
+            const dateInput = document.getElementById('dateInput');
+            
+            // Hide input, show display
+            dateInput.style.display = 'none';
+            document.getElementById('dateDisplay').style.display = 'inline';
+            isDateEditing = false;
+            
+            // Remove event listeners
+            dateInput.removeEventListener('blur', saveDate);
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'info' ? 'info-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+        
+        // Initialize event listeners
+        function init() {
+            // Set initial title and date
+            document.getElementById('titleText').textContent = currentTitle;
+            document.getElementById('footerTitle').textContent = currentTitle + " Dashboard";
+            document.getElementById('dateDisplay').textContent = currentDate;
+            document.title = `${currentTitle} AS ON ${currentDate}`;
+            
+            // Initial render
+            const currentFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            const filteredData = filterData(currentFilter);
+            renderTable(filteredData);
+            
+            // Title editing
+            document.getElementById('titleDisplay').addEventListener('click', startEditingTitle);
+            
+            // Date editing
+            document.getElementById('dateDisplay').addEventListener('click', startEditingDate);
+            
+            // Filter buttons
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            filterButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove("active"));
+                    
+                    // Add active class to clicked button
+                    this.classList.add("active");
+                    
+                    // Get filter value
+                    const filter = this.getAttribute("data-filter");
+                    
+                    // Filter and render data
+                    const filteredData = filterData(filter);
+                    renderTable(filteredData);
+                });
+            });
+            
+            // Search input
+            const searchInput = document.getElementById("searchInput");
+            searchInput.addEventListener("input", function() {
+                const query = this.value;
+                const filteredData = searchData(query);
+                
+                // Also update filter buttons
+                filterButtons.forEach(btn => btn.classList.remove("active"));
+                document.querySelector(".filter-btn[data-filter='all']").classList.add("active");
+                
+                renderTable(filteredData);
+            });
+            
+            // Edit mode button
+            const editBtn = document.getElementById("editBtn");
+            editBtn.addEventListener("click", function() {
+                if (isEditMode) {
+                    cancelAllEdits();
+                } else {
+                    toggleEditMode(true);
+                }
+            });
+            
+            // Add row button
+            const addBtn = document.getElementById("addBtn");
+            addBtn.addEventListener("click", addNewRow);
+            
+            // Export JPG button
+            const exportJpgBtn = document.getElementById("exportJpgBtn");
+            exportJpgBtn.addEventListener("click", exportToJPG);
+            
+            // Save all button
+            const saveAllBtn = document.getElementById("saveAllBtn");
+            saveAllBtn.addEventListener("click", saveAllChanges);
+            
+            // Cancel edit button
+            const cancelEditBtn = document.getElementById("cancelEditBtn");
+            cancelEditBtn.addEventListener("click", cancelAllEdits);
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener("DOMContentLoaded", init);
+    </script>
+</body>
+</html>
